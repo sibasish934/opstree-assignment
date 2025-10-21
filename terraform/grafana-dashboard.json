@@ -1,0 +1,72 @@
+{
+    "title": "my-app - CPU & Memory",
+    "panels": [
+        {
+            "type": "graph",
+            "title": "Pod CPU (mCPU)",
+            "targets": [
+                {
+                    "expr": "sum(rate(container_cpu_usage_seconds_total{namespace=\"app\", pod=~\"my-app-deployment.*\", container!=\"POD\"}[5m])) by (pod) * 1000",
+                    "legendFormat": "{{pod}}"
+                }
+            ],
+            "gridPos": {
+                "h": 8,
+                "w": 12,
+                "x": 0,
+                "y": 0
+            }
+        },
+        {
+            "type": "graph",
+            "title": "Pod Memory (MiB)",
+            "targets": [
+                {
+                    "expr": "sum(container_memory_working_set_bytes{namespace=\"app\", pod=~\"my-app-deployment.*\", container!=\"POD\"}) by (pod) / 1024 / 1024",
+                    "legendFormat": "{{pod}}"
+                }
+            ],
+            "gridPos": {
+                "h": 8,
+                "w": 12,
+                "x": 12,
+                "y": 0
+            }
+        },
+        {
+            "type": "graph",
+            "title": "Node CPU (%)",
+            "targets": [
+                {
+                    "expr": "100 - (avg by (instance) (rate(node_cpu_seconds_total{mode=\"idle\"}[5m])) * 100)",
+                    "legendFormat": "{{instance}}"
+                }
+            ],
+            "gridPos": {
+                "h": 8,
+                "w": 12,
+                "x": 0,
+                "y": 8
+            }
+        },
+        {
+            "type": "graph",
+            "title": "Node Memory % Used",
+            "targets": [
+                {
+                    "expr": "(1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100",
+                    "legendFormat": "{{instance}}"
+                }
+            ],
+            "gridPos": {
+                "h": 8,
+                "w": 12,
+                "x": 12,
+                "y": 8
+            }
+        }
+    ],
+    "schemaVersion": 16,
+    "version": 1,
+    "refresh": "10s"
+}

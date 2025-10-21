@@ -1,0 +1,11 @@
+grafana:
+  enabled: true
+  adminUser: admin
+  adminPassword: ${grafana_admin_password}
+  service:
+    type: LoadBalancer
+  sidecar:
+    dashboards:
+      enabled: true
+      label: grafana_dashboard
+      searchNamespace: ALL
