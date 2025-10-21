@@ -98,6 +98,8 @@ helm search repo prometheus-community
 
 ![Monitoring Stack](./images/monitoring.png)
 
+![Monitoring Stack](./images/image.png)
+
 ### Grafana Dashboard
 
 The monitoring setup includes custom Grafana dashboards for application metrics.
